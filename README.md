@@ -24,3 +24,14 @@ Pardus için Bash ile geliştirilen, süreç yönetimi, CPU, RAM ve disk kullan�
 - Proje için gerekli paketler yüklendi.
 - Git kullanıcı ayarları yapıldı.
 - GitHub deposu Pardus ortamına aktarıldı.
+
+## 2. Gün – Süreç Listeleme
+
+- `izleyici.sh` isimli ana Bash script dosyası oluşturuldu.
+- CPU kullanımına göre en fazla kaynak tüketen 10 sürecin listelenmesi sağlandı.
+- RAM kullanımına göre en fazla kaynak tüketen 10 sürecin listelenmesi sağlandı.
+- `cpu_listele()` ve `ram_listele()` fonksiyonları oluşturuldu.
+- Süreç çıktıları PID, kullanıcı, komut adı, CPU ve RAM bilgileriyle sadeleştirildi.
+- Dosya çalıştırma yetkileri düzenlendi.
+- Bash ve ShellCheck ile hata kontrolleri gerçekleştirildi.
+- Pardus üzerinde başarılı şekilde test edildi.
