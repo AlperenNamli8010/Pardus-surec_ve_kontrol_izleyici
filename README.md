@@ -35,3 +35,19 @@ Pardus için Bash ile geliştirilen, süreç yönetimi, CPU, RAM ve disk kullan�
 - Dosya çalıştırma yetkileri düzenlendi.
 - Bash ve ShellCheck ile hata kontrolleri gerçekleştirildi.
 - Pardus üzerinde başarılı şekilde test edildi.
+
+## 3. Gün – Süreç Yönetimi
+
+- GitHub bağlantısı HTTPS üzerinden SSH bağlantısına dönüştürüldü.
+- SSH kimlik doğrulaması başarıyla test edildi.
+- `pid_kontrol()` fonksiyonu oluşturuldu.
+- `surec_sonlandir()` fonksiyonu ile süreç sonlandırma özelliği eklendi.
+- `surec_duraklat()` fonksiyonu ile süreç duraklatma özelliği eklendi.
+- `surec_devam()` fonksiyonu ile duraklatılan süreçleri devam ettirme özelliği eklendi.
+- `surec_oncelik()` fonksiyonu ile süreç önceliğini değiştirme özelliği eklendi.
+- Geçersiz PID ve nice değerleri için regex kontrolleri oluşturuldu.
+- PID 1 için koruma eklendi.
+- Süreç yönetimi fonksiyonları test süreçleri üzerinde başarıyla denendi.
+- Bash ve ShellCheck ile hata kontrolleri gerçekleştirildi.
+- Mevcut CPU ve RAM listeleme fonksiyonlarının çalışmaya devam ettiği doğrulandı.
+- Toplam fonksiyon sayısı 7'ye ulaştı.
