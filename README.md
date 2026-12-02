@@ -51,3 +51,18 @@ Pardus için Bash ile geliştirilen, süreç yönetimi, CPU, RAM ve disk kullan�
 - Bash ve ShellCheck ile hata kontrolleri gerçekleştirildi.
 - Mevcut CPU ve RAM listeleme fonksiyonlarının çalışmaya devam ettiği doğrulandı.
 - Toplam fonksiyon sayısı 7'ye ulaştı.
+
+## 4. Gün – Sistem Kaynak İzleme ve Eşik Uyarıları
+
+- `cpu_kullanim()` fonksiyonu ile toplam CPU kullanım yüzdesi hesaplandı.
+- `ram_kullanim()` fonksiyonu ile toplam RAM kullanım yüzdesi hesaplandı.
+- `disk_kullanim()` fonksiyonu ile kök disk bölümünün kullanım yüzdesi hesaplandı.
+- Ondalık sayı biçimindeki dil kaynaklı farklılıklar LC_ALL=C kullanılarak düzenlendi.
+- CPU ve RAM için %80, disk için %85 eşik değeri belirlendi.
+- `esik_kontrol()` fonksiyonu ile otomatik uyarı sistemi oluşturuldu.
+- `kaynak_izle()` fonksiyonu ile kaynak ölçümleri ve eşik kontrolleri birleştirildi.
+- Normal, yüksek, eşit ve ondalıklı kullanım değerleri test edildi.
+- Geçici eşik değerleri kullanılarak otomatik uyarı sistemi başarıyla test edildi.
+- Bash ve ShellCheck kontrolleri gerçekleştirildi.
+- Önceki CPU ve RAM listeleme fonksiyonlarının çalışmaya devam ettiği doğrulandı.
+- Toplam fonksiyon sayısı 12'ye ulaştı.

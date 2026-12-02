@@ -2,6 +2,11 @@
 
 # Pardus Surec ve Kaynak Izleyici
 
+# Kaynak kullanim esik degerleri
+CPU_ESIK=80
+RAM_ESIK=80
+DISK_ESIK=85
+
 cpu_listele() {
     echo "En fazla CPU kullanan 10 surec:"
     ps -eo pid,user,comm,%cpu,%mem --sort=-%cpu | head -n 11
@@ -97,6 +102,47 @@ surec_oncelik() {
         echo "Hata: Surec onceligi degistirilemedi."
         return 1
     fi
+}
+
+cpu_kullanim() {
+    LC_ALL=C top -bn2 -d 1 | grep "%Cpu" | tail -n 1 | awk '{for(i=1;i<=NF;i++) if($i=="id,") print 100-$(i-1)}'
+}
+
+ram_kullanim() {
+    LC_ALL=C free -m | grep "^Mem:" | LC_ALL=C awk '{printf "%.2f\n", $3/$2*100}'
+}
+
+disk_kullanim() {
+    LC_ALL=C df -h / | tail -n 1 | awk '{print $5}' | tr -d '%'
+}
+
+esik_kontrol() {
+    local kaynak="$1"
+    local kullanim="$2"
+    local esik="$3"
+
+    if LC_ALL=C awk -v k="$kullanim" -v e="$esik" 'BEGIN {exit !(k >= e)}'; then
+        echo "UYARI: $kaynak kullanimi %$kullanim. Esik: %$esik"
+    else
+        echo "$kaynak kullanimi normal: %$kullanim"
+    fi
+}
+
+kaynak_izle() {
+    local cpu
+    local ram
+    local disk
+
+    cpu=$(cpu_kullanim)
+    ram=$(ram_kullanim)
+    disk=$(disk_kullanim)
+
+    echo "Sistem Kaynak Kullanimi"
+    echo "----------------------"
+
+    esik_kontrol "CPU" "$cpu" "$CPU_ESIK"
+    esik_kontrol "RAM" "$ram" "$RAM_ESIK"
+    esik_kontrol "Disk" "$disk" "$DISK_ESIK"
 }
 
 cpu_listele
