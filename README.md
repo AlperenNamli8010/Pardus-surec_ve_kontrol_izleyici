@@ -66,3 +66,20 @@ Pardus için Bash ile geliştirilen, süreç yönetimi, CPU, RAM ve disk kullan�
 - Bash ve ShellCheck kontrolleri gerçekleştirildi.
 - Önceki CPU ve RAM listeleme fonksiyonlarının çalışmaya devam ettiği doğrulandı.
 - Toplam fonksiyon sayısı 12'ye ulaştı.
+
+## 5. Gun - Raporlama, Log, Config ve Cron
+
+- Tarih ve saat bilgisi iceren kaynak raporlama sistemi eklendi.
+- CPU, RAM ve disk kullanim degerlerinin dosyaya kaydedilmesi saglandi.
+- Islem ve hata log fonksiyonlari olusturuldu.
+- Surec yonetimi fonksiyonlarina log kayitlari eklendi.
+- Raporlama islemlerine log destegi eklendi.
+- config.conf yapilandirma dosyasi olusturuldu.
+- Esik degerlerinin otomatik yuklenmesi ve gecerlilik kontrolu saglandi.
+- --rapor komut satiri parametresi eklendi.
+- Her 5 dakikada bir otomatik rapor olusturan Cron fonksiyonu eklendi.
+- Cron gorevi kaldirma fonksiyonu eklendi.
+- Ayni Cron gorevinin tekrar eklenmesi engellendi.
+- .gitignore dosyasi olusturuldu.
+- CPU olcum fonksiyonunun sayisal hassasiyeti iyilestirildi.
+- Bash, ShellCheck ve fonksiyon testleri gerceklestirildi.
