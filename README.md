@@ -83,3 +83,28 @@ Pardus için Bash ile geliştirilen, süreç yönetimi, CPU, RAM ve disk kullan�
 - .gitignore dosyasi olusturuldu.
 - CPU olcum fonksiyonunun sayisal hassasiyeti iyilestirildi.
 - Bash, ShellCheck ve fonksiyon testleri gerceklestirildi.
+
+### 6. Gün - CLI ve TUI Arayüzleri
+
+- Komut satırı (CLI) parametreleri eklendi.
+- Whiptail ile etkileşimli terminal menüsü oluşturuldu.
+- CPU, RAM ve disk kullanımı görüntülendi.
+- Süreç duraklatma, devam ettirme, sonlandırma ve öncelik
+  değiştirme işlemleri başarıyla test edildi.
+
+### 7. Gün - Grafiksel Kullanıcı Arayüzü (GUI)
+
+- Zenity kullanılarak grafiksel ana menü oluşturuldu.
+- Kaynak kullanımı ve süreç listeleme ekranları eklendi.
+- Süreç yönetimi, raporlama ve cron işlemleri menüye bağlandı.
+- Menü seçenekleri Bash dizisi kullanılarak oluşturuldu.
+- Sonuç ekranlarında Monospace yazı tipiyle sütun hizalaması
+  düzenlendi.
+
+### Arayüzlerin Çalıştırılması
+
+| Arayüz | Komut |
+|---|---|
+| CLI | `bash izleyici.sh --help` |
+| TUI | `bash izleyici.sh --tui` |
+| GUI | `bash izleyici.sh --gui` |
