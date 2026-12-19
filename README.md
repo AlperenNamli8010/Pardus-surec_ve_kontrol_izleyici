@@ -108,3 +108,81 @@ Pardus için Bash ile geliştirilen, süreç yönetimi, CPU, RAM ve disk kullan�
 | CLI | `bash izleyici.sh --help` |
 | TUI | `bash izleyici.sh --tui` |
 | GUI | `bash izleyici.sh --gui` |
+
+## Zorunlu Özellikler Tablosu
+
+| No | Zorunlu özellik | Dosya | Satır numarası |
+|---|---|---|---|
+| 1 | CLI, TUI ve GUI kipleri | izleyici.sh | 450-462 |
+| 2 | Cron ile zamanlama | izleyici.sh | 248-289 |
+| 3 | Tarihli işlem ve hata logları | izleyici.sh | 211, 216, 252 |
+| 4 | En az üç fonksiyon | izleyici.sh | 60, 86, 187, 214, 248 |
+| 5 | Koşullar ve döngüler | izleyici.sh | 138, 161, 231-235 |
+| 6 | Bash dizisi | izleyici.sh | 375 |
+| 7 | En az üç komutlu pipe zinciri | izleyici.sh | 155 |
+| 8 | Düzenli ifade kullanımı | izleyici.sh | 151, 289 |
+| 9 | Ayar dosyasından veri okuma | izleyici.sh, config.conf | izleyici.sh: 231-235 |
+| 10 | Hata kontrolü | izleyici.sh | 60-110, 161 |
+
+## Kurulum ve Bağımlılıklar
+
+Proje Pardus 25.2 XFCE üzerinde geliştirilmiş ve test edilmiştir.
+
+Gerekli paketler:
+
+```bash
+sudo apt install bash procps coreutils grep sed gawk cron zenity whiptail git shellcheck util-linux
+```
+
+Projeyi indirme:
+
+```bash
+git clone https://github.com/AlperenNamli8010/Pardus-surec_ve_kontrol_izleyici.git
+cd Pardus-surec_ve_kontrol_izleyici
+```
+
+Projeyi çalıştırma:
+
+```bash
+bash izleyici.sh --help
+bash izleyici.sh --tui
+bash izleyici.sh --gui
+```
+
+Otomatik raporlamayı etkinleştirme:
+
+```bash
+bash izleyici.sh --cron-ekle
+```
+
+Otomatik raporlamayı kaldırma:
+
+```bash
+bash izleyici.sh --cron-kaldir
+```
+
+## 8. Gün - Genel Testler ve Kod Denetimi
+
+| Test | Sonuç |
+|---|---|
+| Bash sözdizimi kontrolü | Başarılı |
+| ShellCheck kod denetimi | Başarılı |
+| CPU ve RAM listeleme | Başarılı |
+| Süreç yönetimi | Başarılı |
+| Geçersiz PID kontrolü | Başarılı |
+| Kaynak kullanım eşikleri | Başarılı |
+| Rapor ve tarihli log oluşturma | Başarılı |
+| Cron ekleme ve kaldırma | Başarılı |
+| Tekrarlanan cron görevinin engellenmesi | Başarılı |
+| CLI, TUI ve GUI arayüzleri | Başarılı |
+
+## Ekran Görüntüleri
+
+### CLI - Komut Satırı Arayüzü
+![CLI](ekran_goruntuleri/cli.png)
+
+### TUI - Terminal Arayüzü
+![TUI](ekran_goruntuleri/tui.png)
+
+### GUI - Grafiksel Kullanıcı Arayüzü
+![GUI](ekran_goruntuleri/gui.png)

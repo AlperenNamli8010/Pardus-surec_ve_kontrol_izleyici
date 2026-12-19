@@ -306,6 +306,11 @@ tui_goster() {
 }
 
 tui_menu() {
+    if ! command -v whiptail >/dev/null 2>&1; then
+    echo "Hata: Whiptail kurulu degil." >&2
+    return 1
+    fi
+
     local secim
 
     while true; do
@@ -360,6 +365,11 @@ gui_goster() {
 }
 
 gui_menu() {
+    if ! command -v zenity >/dev/null 2>&1; then
+    echo "Hata: Zenity kurulu degil." >&2
+    return 1
+    fi
+
     local secim pid nice
 
     local -a menu=(
