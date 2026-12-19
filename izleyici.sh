@@ -298,15 +298,96 @@ cron_kaldir() {
 
 config_yukle
 
+tui_goster() {
+    local sonuc
+    sonuc=$("$@" 2>&1)
+    whiptail --title "Islem Sonucu" \
+        --scrolltext --msgbox "$sonuc" 20 75
+}
+
+tui_menu() {
+    local secim
+
+    while true; do
+        secim=$(whiptail --title "Pardus Surec ve Kaynak Izleyici" \
+            --menu "Yapmak istediginiz islemi seciniz:" 20 70 10 \
+            1 "CPU sureclerini listele" \
+            2 "RAM sureclerini listele" \
+            3 "Sistem kaynak kullanimi" \
+            4 "Rapor olustur" \
+            5 "Sureci sonlandir" \
+            6 "Sureci duraklat" \
+            7 "Sureci devam ettir" \
+            8 "Surec onceligini degistir" \
+            0 "Cikis" 3>&1 1>&2 2>&3) || break
+
+        case "$secim" in
+            1) tui_goster cpu_listele ;;
+            2) tui_goster ram_listele ;;
+            3) tui_goster kaynak_izle ;;
+            4) tui_goster rapor_olustur ;;
+            5|6|7|8)
+                pid=$(whiptail --inputbox "PID giriniz:" \
+                    10 50 3>&1 1>&2 2>&3) || continue
+
+                case "$secim" in
+                    5)
+                        whiptail --yesno "Surec sonlandirilsin mi?" 10 50 &&
+                            tui_goster surec_sonlandir "$pid"
+                        ;;
+                    6) tui_goster surec_duraklat "$pid" ;;
+                    7) tui_goster surec_devam "$pid" ;;
+                    8)
+                        nice=$(whiptail --inputbox "Nice degeri (-20/19):" \
+                            10 50 3>&1 1>&2 2>&3) || continue
+                        tui_goster surec_oncelik "$pid" "$nice"
+                        ;;
+                esac
+                ;;
+            0) break ;;
+        esac
+    done
+}
+
+yardim() {
+    echo "Pardus Surec ve Kaynak Izleyici"
+    echo "Kullanim: bash izleyici.sh [secenek]"
+    echo "--cpu              CPU surecleri"
+    echo "--ram              RAM surecleri"
+    echo "--kaynak           Kaynak kullanimi"
+    echo "--rapor            Rapor olustur"
+    echo "--sonlandir PID    Sureci sonlandir"
+    echo "--duraklat PID     Sureci duraklat"
+    echo "--devam PID        Sureci devam ettir"
+    echo "--oncelik PID NICE Oncelik degistir"
+    echo "--cron-ekle        Cron gorevi ekle"
+    echo "--cron-kaldir      Cron gorevi kaldir"
+    echo "--help             Yardim"
+}
+
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
     case "${1:-}" in
-        --rapor)
-            rapor_olustur
-            ;;
-        *)
+        --cpu) cpu_listele ;;
+        --ram) ram_listele ;;
+        --kaynak) kaynak_izle ;;
+        --rapor) rapor_olustur ;;
+        --sonlandir) surec_sonlandir "$2" ;;
+        --duraklat) surec_duraklat "$2" ;;
+        --devam) surec_devam "$2" ;;
+        --oncelik) surec_oncelik "$2" "$3" ;;
+	--cron-ekle) cron_ekle ;;
+	--cron-kaldir) cron_kaldir ;;
+	--tui) tui_menu ;;
+	--help|-h) yardim ;;
+        "")
             cpu_listele
             echo ""
             ram_listele
+            ;;
+        *)
+            echo "Hata: Bilinmeyen parametre."
+            yardim
+            exit 1
             ;;
     esac
 fi
