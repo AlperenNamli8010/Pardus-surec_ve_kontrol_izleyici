@@ -349,6 +349,75 @@ tui_menu() {
     done
 }
 
+gui_goster() {
+    local sonuc
+    sonuc=$("$@" 2>&1)
+
+    echo "$sonuc" | zenity --text-info \
+        --title="Islem Sonucu" \
+        --font="Monospace 12" \
+        --width=750 --height=450
+}
+
+gui_menu() {
+    local secim pid nice
+
+    local -a menu=(
+        1 "CPU sureclerini listele"
+        2 "RAM sureclerini listele"
+        3 "Sistem kaynak kullanimi"
+        4 "Rapor olustur"
+        5 "Sureci sonlandir"
+        6 "Sureci duraklat"
+        7 "Sureci devam ettir"
+        8 "Surec onceligini degistir"
+        9 "Cron gorevi ekle"
+        10 "Cron gorevi kaldir"
+        0 "Cikis"
+    )
+
+    while true; do
+        secim=$(zenity --list \
+            --title="Pardus Surec ve Kaynak Izleyici" \
+            --text="Yapmak istediginiz islemi seciniz:" \
+            --column="No" --column="Islem" \
+            --print-column=1 \
+            --width=550 --height=500 \
+            "${menu[@]}") || break
+
+        case "$secim" in
+            1) gui_goster cpu_listele ;;
+            2) gui_goster ram_listele ;;
+            3) gui_goster kaynak_izle ;;
+            4) gui_goster rapor_olustur ;;
+            5|6|7|8)
+                pid=$(zenity --entry \
+                    --title="Surec Secimi" \
+                    --text="PID giriniz:") || continue
+
+                case "$secim" in
+                    5)
+                        zenity --question \
+                            --text="Surec sonlandirilsin mi?" &&
+                            gui_goster surec_sonlandir "$pid"
+                        ;;
+                    6) gui_goster surec_duraklat "$pid" ;;
+                    7) gui_goster surec_devam "$pid" ;;
+                    8)
+                        nice=$(zenity --entry \
+                            --text="Nice degeri (-20 ile 19):") ||
+                            continue
+                        gui_goster surec_oncelik "$pid" "$nice"
+                        ;;
+                esac
+                ;;
+            9) gui_goster cron_ekle ;;
+            10) gui_goster cron_kaldir ;;
+            0) break ;;
+        esac
+    done
+}
+
 yardim() {
     echo "Pardus Surec ve Kaynak Izleyici"
     echo "Kullanim: bash izleyici.sh [secenek]"
@@ -363,6 +432,8 @@ yardim() {
     echo "--cron-ekle        Cron gorevi ekle"
     echo "--cron-kaldir      Cron gorevi kaldir"
     echo "--help             Yardim"
+    echo "--tui              Terminal arayuzu"
+    echo "--gui              Grafiksel arayuz"
 }
 
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
@@ -378,6 +449,7 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
 	--cron-ekle) cron_ekle ;;
 	--cron-kaldir) cron_kaldir ;;
 	--tui) tui_menu ;;
+	--gui) gui_menu ;;
 	--help|-h) yardim ;;
         "")
             cpu_listele
