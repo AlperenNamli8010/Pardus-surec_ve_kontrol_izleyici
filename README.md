@@ -203,4 +203,4 @@ shellcheck izleyici.sh
 
 ## Tanıtım Videosu
 
-Proje tanıtım videosu daha sonra eklenecektir.
+[Pardus Süreç ve Kaynak İzleyici – Tanıtım Videosu (YouTube)](https://youtu.be/Q3WTEGu9Pnw)
